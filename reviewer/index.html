@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCORM Content Reviewer</title>
+  <link rel="stylesheet" href="/reviewer/reviewer.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="brand-mark">S</span>
+      <span>SCORM Buddy</span>
+    </a>
+    <span class="topbar-title">Content Guidelines Reviewer</span>
+  </nav>
+
+  <main class="reviewer-app">
+    <!-- Sidebar: Project List -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Projects</h2>
+        <button class="btn-icon" id="summaryBtn" title="View Summary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 3v18"/></svg>
+        </button>
+      </div>
+      <ul class="project-list" id="projectList"></ul>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="content" id="content">
+      <!-- Summary View (default) -->
+      <div id="summaryView" class="view active">
+        <div class="view-header">
+          <h1>Review Summary</h1>
+          <p class="view-subtitle">Content Development Guidelines compliance across all projects</p>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="content-files-section" id="contentFilesSection"></div>
+        <div class="summary-table-wrap" id="summaryTableWrap"></div>
+        <div class="guidelines-info" id="guidelinesInfo"></div>
+      </div>
+
+      <!-- Project Detail View -->
+      <div id="projectView" class="view">
+        <div class="view-header" id="projectHeader"></div>
+
+        <!-- Filters -->
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-group">
+            <label>Severity:</label>
+            <button class="filter-chip active" data-severity="all">All</button>
+            <button class="filter-chip high" data-severity="HIGH">High</button>
+            <button class="filter-chip medium" data-severity="MEDIUM">Medium</button>
+            <button class="filter-chip low" data-severity="LOW">Low</button>
+          </div>
+          <div class="filter-group">
+            <label>Category:</label>
+            <select id="categoryFilter"><option value="all">All Categories</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Page:</label>
+            <select id="pageFilter"><option value="all">All Pages</option></select>
+          </div>
+        </div>
+
+        <!-- Project Stats -->
+        <div class="project-stats" id="projectStats"></div>
+
+        <!-- Page Sections -->
+        <div class="findings-container" id="findingsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/reviewer/reviewer.js"></script>
+</body>
+</html>
